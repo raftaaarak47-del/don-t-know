@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>For Sadiqua ❤️ | 4 Special Pages</title>
+
+    <!-- Google Fonts with safe system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =========================================================
+           1. EDGE-TO-EDGE FULL MOBILE DISPLAY (100dvh, NO SCROLLBARS)
+        ========================================================= */
+        :root {
+            --rose-glow: #ff4d7d;
+            --soft-pink: #ffb3c6;
+            --gold-soft: #ffd6a5;
+            --burgundy-deep: #2a0314;
+            --burgundy-dark: #0d0108;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at 50% 15%, #590d22 0%, #2a0314 50%, #0d0108 100%);
+            color: #fff;
+            position: fixed;
+            inset: 0;
+        }
+
+        .font-romantic {
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Background Canvas — pointer-events: none so it NEVER blocks clicks */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card with Soft Pink/Gold Glow Border */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 200, 210, 0.32);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.55),
+                0 0 36px rgba(255, 77, 125, 0.22),
+                inset 0 1px 1px rgba(255, 230, 200, 0.2);
+        }
+
+        /* Glowing Romantic Text */
+        .text-glow {
+            text-shadow: 0 0 12px rgba(255, 77, 125, 0.8), 0 0 26px rgba(255, 179, 198, 0.45);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .shimmer-text {
+            background: linear-gradient(90deg, #ffb3c6, #fff0f3, #ffd6a5, #ff4d7d, #ffb3c6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Heartbeat Animation */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 16px rgba(255, 77, 125, 0.75)); }
+            15% { transform: scale(1.16); filter: drop-shadow(0 0 28px rgba(255, 77, 125, 1)); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+        .heart-pulse {
+            animation: heartbeat 1.9s ease-in-out infinite;
+        }
+
+        /* Gentle Floating */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-slow {
+            animation: floatSlow 3.4s ease-in-out infinite;
+        }
+
+        /* Glowing Primary Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #ff4d7d 0%, #c9184a 100%);
+            box-shadow: 0 8px 25px rgba(255, 77, 125, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-glow:active {
+            transform: scale(0.95);
+        }
+
+        /* Subtle Secondary Button */
+        .btn-soft {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 179, 198, 0.35);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .btn-soft:active {
+            transform: scale(0.95);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        /* Full-Screen Page Container & Smooth Fade/Slide Transitions */
+        .page-screen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3.75rem 1.25rem 1.75rem;
+            z-index: 10;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(24px) scale(0.96);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+        }
+        .page-screen.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 4-Dot Progress Indicator */
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: rgba(255, 179, 198, 0.32);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.35s ease;
+        }
+        .progress-dot.active {
+            width: 26px;
+            background: linear-gradient(90deg, #ff4d7d, #ffd6a5);
+            box-shadow: 0 0 12px rgba(255, 77, 125, 0.9);
+        }
+
+        /* Staggered Reveal for Promise Cards on Page 3 */
+        .promise-card {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .page-screen.active .promise-card {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .page-screen.active .promise-card:nth-child(1) { transition-delay: 0.12s; }
+        .page-screen.active .promise-card:nth-child(2) { transition-delay: 0.24s; }
+        .page-screen.active .promise-card:nth-child(3) { transition-delay: 0.36s; }
+        .page-screen.active .promise-card:nth-child(4) { transition-delay: 0.48s; }
+
+        /* Floating Music Button Pulse */
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(255, 77, 125, 0.45), 0 0 24px rgba(255, 179, 198, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(255, 77, 125, 0.9), 0 0 36px rgba(255, 214, 165, 0.45); }
+        }
+        #audioToggle.playing {
+            animation: musicPulse 2s ease-in-out infinite;
+            border-color: rgba(255, 214, 165, 0.65);
+        }
+
+        /* Runaway No Button */
+        #noBtn {
+            transition: left 0.25s cubic-bezier(0.22, 1, 0.36, 1), top 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+        }
+
+        /* Safe inner fit for very short screens without showing scrollbars */
+        .safe-inner {
+            max-height: calc(100dvh - 6rem);
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+        .safe-inner::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animated Canvas (Stars, Floating Hearts, Rose Petals, Fireworks) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Top 4-Dot Progress Indicator (Clickable) -->
+    <nav aria-label="Page Progress" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 glass-card px-4 py-2 rounded-full">
+        <button type="button" class="progress-dot active" data-goto="1" aria-label="Go to Page 1"></button>
+        <button type="button" class="progress-dot" data-goto="2" aria-label="Go to Page 2"></button>
+        <button type="button" class="progress-dot" data-goto="3" aria-label="Go to Page 3"></button>
+        <button type="button" class="progress-dot" data-goto="4" aria-label="Go to Page 4"></button>
+    </nav>
+
+    <!-- Floating Mute / Unmute Music Button -->
+    <button type="button" id="audioToggle" aria-label="Toggle Romantic Music" class="fixed top-4 right-4 z-50 glass-card w-11 h-11 rounded-full flex items-center justify-center text-lg shadow-lg active:scale-90 transition-transform cursor-pointer">
+        <span id="audioIcon">🔇</span>
+    </button>
+
+    <!-- ==========================================
+         PAGE 1: WELCOME
+    =========================================== -->
+    <section id="page1" class="page-screen active">
+        <div class="glass-card safe-inner rounded-3xl p-7 sm:p-9 max-w-sm w-full text-center relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-28 h-28 bg-pink-500/25 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -right-12 w-28 h-28 bg-amber-300/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <!-- Subtle Pulsing Heart Icon -->
+            <div class="relative flex items-center justify-center my-4">
+                <div class="absolute w-24 h-24 bg-pink-500/20 rounded-full blur-xl animate-pulse pointer-events-none"></div>
+                <div class="relative text-6xl heart-pulse">
+                    ❤️
+                </div>
+            </div>
+
+            <h1 class="font-romantic text-5xl sm:text-6xl shimmer-text leading-tight mt-2 mb-3 py-1">
+                Sadiqua ❤️
+            </h1>
+
+            <p class="text-pink-100/95 text-sm sm:text-base leading-relaxed font-light mb-8 px-1">
+                Ek chhoti si baat hai jo bahut dino se dil mein thi...
+            </p>
+
+            <button type="button" data-goto="2" class="btn-glow w-full text-white font-medium py-3.5 px-6 rounded-full text-base tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer">
+                <span>Aage Chalo →</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: FEELINGS (MERI DIL KI BAAT)
+    =========================================== -->
+    <section id="page2" class="page-screen">
+        <div class="glass-card safe-inner rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center relative">
+            <div class="text-4xl mb-2 float-slow">💌</div>
+
+            <h2 class="font-romantic text-4xl sm:text-5xl text-pink-200 text-glow mb-4 py-1">
+                Meri Dil Ki Baat
+            </h2>
+
+            <div class="text-left space-y-3 text-pink-50/95 text-sm leading-relaxed font-light bg-white/5 border border-pink-200/20 rounded-2xl p-4 sm:p-5 mb-6">
+                <p class="font-script text-lg text-pink-200 italic text-center mb-2">
+                    "Tumhare bina adhoori si lagti hai har shaam,<br>
+                    Dil ke har kone mein bas likha hai tumhara naam."
+                </p>
+                <p>
+                    <span class="font-script text-xl text-amber-200">Sadiqua,</span> tum nahi jaanti tum mere liye kitni khaas ho. Jab se tum meri zindagi mein aayi ho, har chhota lamha khoobsurat lagne laga hai.
+                </p>
+                <p>
+                    Tumhari ek muskaan mera poora din roshan kar deti hai. Ab mujhe apni har khushi aur har kal mein sirf tumhara saath chahiye. ❤️
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3 w-full">
+                <button type="button" data-goto="1" class="btn-soft flex-1 text-pink-100 font-medium py-3 px-4 rounded-full text-sm cursor-pointer">
+                    ← Peeche
+                </button>
+                <button type="button" data-goto="3" class="btn-glow flex-[1.5] text-white font-medium py-3 px-5 rounded-full text-sm cursor-pointer">
+                    Aage Chalo →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: PROMISES (MERE VAADE TUMSE)
+    =========================================== -->
+    <section id="page3" class="page-screen">
+        <div class="glass-card safe-inner rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center relative">
+            <h2 class="font-romantic text-4xl sm:text-5xl shimmer-text mb-1 py-1">
+                Mere Vaade Tumse
+            </h2>
+            <p class="text-pink-200/80 text-xs mb-5 font-light">Sirf aur sirf tumhare liye, Sadiqua... 🌹</p>
+
+            <div class="space-y-3 text-left mb-6">
+                <div class="promise-card flex items-start gap-3 bg-white/10 border border-pink-200/20 rounded-2xl p-3.5">
+                    <span class="text-xl shrink-0">❤️</span>
+                    <p class="text-xs sm:text-sm text-pink-50 leading-snug font-light">
+                        Hamesha saath rehne ka vaada, chahe waqt kaisa bhi ho.
+                    </p>
+                </div>
+
+                <div class="promise-card flex items-start gap-3 bg-white/10 border border-pink-200/20 rounded-2xl p-3.5">
+                    <span class="text-xl shrink-0">🌹</span>
+                    <p class="text-xs sm:text-sm text-pink-50 leading-snug font-light">
+                        Har khushi aur har gham ko tumhare saath baantne ka vaada.
+                    </p>
+                </div>
+
+                <div class="promise-card flex items-start gap-3 bg-white/10 border border-pink-200/20 rounded-2xl p-3.5">
+                    <span class="text-xl shrink-0">🌸</span>
+                    <p class="text-xs sm:text-sm text-pink-50 leading-snug font-light">
+                        Tumhe hamesha hasane aur tumhari smile ki wajah banne ka vaada.
+                    </p>
+                </div>
+
+                <div class="promise-card flex items-start gap-3 bg-white/10 border border-pink-200/20 rounded-2xl p-3.5">
+                    <span class="text-xl shrink-0">💖</span>
+                    <p class="text-xs sm:text-sm text-pink-50 leading-snug font-light">
+                        Kabhi akela na chhodne ka vaada — hamesha tumhara haath thaam kar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-full">
+                <button type="button" data-goto="2" class="btn-soft flex-1 text-pink-100 font-medium py-3 px-4 rounded-full text-sm cursor-pointer">
+                    ← Peeche
+                </button>
+                <button type="button" data-goto="4" class="btn-glow flex-[1.5] text-white font-medium py-3 px-5 rounded-full text-sm cursor-pointer">
+                    Aage Chalo →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 4: THE GRAND PROPOSAL & FINALE
+    =========================================== -->
+    <section id="page4" class="page-screen">
+        <!-- Proposal Question Card -->
+        <div id="proposalCard" class="glass-card safe-inner rounded-3xl p-7 sm:p-9 max-w-sm w-full text-center relative min-h-[340px] flex flex-col items-center justify-center">
+            <div class="text-5xl mb-3 heart-pulse">💍</div>
+
+            <h1 class="font-romantic text-4xl sm:text-5xl text-white text-glow leading-snug mb-3 py-1">
+                Will You Be Mine, Sadiqua? 💍
+            </h1>
+
+            <p id="proposalSub" class="text-pink-100/90 text-sm leading-relaxed font-light mb-8 px-1">
+                Kya tum meri zindagi ka sabse khoobsurat hissa banogi?
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full relative z-20">
+                <button type="button" id="yesBtn" class="btn-glow w-full sm:w-auto text-white font-semibold py-3.5 px-9 rounded-full text-base tracking-wide cursor-pointer">
+                    Haan! ❤️
+                </button>
+
+                <button type="button" id="noBtn" class="btn-soft w-full sm:w-auto text-pink-100 font-medium py-3 px-7 rounded-full text-sm backdrop-blur-md cursor-pointer">
+                    Nahi
+                </button>
+            </div>
+
+            <button type="button" data-goto="3" class="mt-7 text-xs text-pink-200/70 underline underline-offset-4 cursor-pointer bg-transparent border-0">
+                ← Peeche Jao
+            </button>
+        </div>
+
+        <!-- Joyful Finale Celebration Card -->
+        <div id="celebrationCard" class="hidden glass-card safe-inner rounded-3xl p-7 sm:p-9 max-w-sm w-full text-center relative">
+            <div class="text-5xl mb-3 flex justify-center items-center gap-2 float-slow">
+                <span>💐</span>
+                <span>❤️</span>
+                <span>🌹</span>
+            </div>
+
+            <h1 class="font-romantic text-4xl sm:text-5xl shimmer-text leading-snug mb-3 py-1">
+                I Love You Sadiqua! ❤️🌹
+            </h1>
+
+            <p class="font-script text-2xl text-amber-200 mb-3">
+                Forever Together
+            </p>
+
+            <p class="text-pink-100/90 text-sm leading-relaxed font-light mb-6">
+                Aaj se meri har khushi, har dua aur har sapna sirf tumse shuru hota hai.
+            </p>
+
+            <button type="button" id="moreFireworksBtn" class="btn-glow text-white font-medium py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+                <span>Aur Fireworks!</span>
+                <span>🎆</span>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* =========================================================
+               1. SAFE PAGE NAVIGATION (NEVER BLOCKED BY AUDIO)
+            ========================================================= */
+            const pages = [1, 2, 3, 4].map((n) => document.getElementById(`page${n}`));
+            const dots = document.querySelectorAll('.progress-dot');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const proposalCard = document.getElementById('proposalCard');
+            const celebrationCard = document.getElementById('celebrationCard');
+            const proposalSub = document.getElementById('proposalSub');
+            const moreFireworksBtn = document.getElementById('moreFireworksBtn');
+
+            let currentPage = 1;
+            let isCelebrating = false;
+            let noDodgeCount = 0;
+
+            const funnyNoTexts = [
+                'Soch lo!',
+                'Pakad ke dikhao!',
+                'Ek baar aur socho!',
+                'Aisa mat karo na 🥺',
+                'Haan bol do! ❤️'
+            ];
+
+            function resetNoButton() {
+                if (!noBtn) return;
+                noBtn.style.position = '';
+                noBtn.style.left = '';
+                noBtn.style.top = '';
+                noBtn.style.zIndex = '';
+                noBtn.textContent = 'Nahi';
+            }
+
+            function goToPage(pageNum) {
+                try {
+                    const target = Number(pageNum);
+                    if (!target || target < 1 || target > 4) return;
+                    currentPage = target;
+
+                    pages.forEach((el, idx) => {
+                        if (!el) return;
+                        if (idx + 1 === target) {
+                            el.classList.add('active');
+                        } else {
+                            el.classList.remove('active');
+                        }
+                    });
+
+                    dots.forEach((dot) => {
+                        const dotPage = Number(dot.getAttribute('data-goto'));
+                        if (dotPage === target) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+
+                    // Ensure runaway button sits neatly inside card when returning to page 4
+                    if (target === 4 && !isCelebrating) {
+                        resetNoButton();
+                    }
+
+                    // Safe chime (isolated in try/catch)
+                    playSoftChime();
+                } catch (err) {
+                    console.warn('Navigation fallback handled:', err);
+                }
+            }
+
+            // Attach click listeners to every button & progress dot with data-goto
+            document.querySelectorAll('[data-goto]').forEach((el) => {
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const target = el.getAttribute('data-goto');
+                    goToPage(target);
+                    tryStartMusicSafely();
+                });
+            });
+
+            /* =========================================================
+               2. PLAYFUL RUNAWAY "NAHI" BUTTON
+            ========================================================= */
+            function moveNoButton(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                if (!noBtn || isCelebrating || currentPage !== 4) return;
+
+                noDodgeCount++;
+                const label = funnyNoTexts[(noDodgeCount - 1) % funnyNoTexts.length];
+                noBtn.textContent = label;
+                if (proposalSub) {
+                    proposalSub.textContent = label;
+                }
+
+                // Switch to fixed positioning inside safe viewport bounds
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnW = btnRect.width || 130;
+                const btnH = btnRect.height || 46;
+                const padding = 20;
+                const topSafe = 76; // Avoid top progress bar & music icon
+
+                const maxLeft = Math.max(padding, window.innerWidth - btnW - padding);
+                const maxTop = Math.max(topSafe, window.innerHeight - btnH - padding);
+
+                const newLeft = Math.floor(padding + Math.random() * (maxLeft - padding));
+                const newTop = Math.floor(topSafe + Math.random() * (maxTop - topSafe));
+
+                noBtn.style.position = 'fixed';
+                noBtn.style.zIndex = '60';
+                noBtn.style.left = `${newLeft}px`;
+                noBtn.style.top = `${newTop}px`;
+            }
+
+            if (noBtn) {
+                noBtn.addEventListener('mouseenter', moveNoButton);
+                noBtn.addEventListener('touchstart', moveNoButton, { passive: false });
+                noBtn.addEventListener('click', moveNoButton);
+            }
+
+            /* =========================================================
+               3. "HAAN! ❤️" CELEBRATION & GRAND FIREWORKS
+            ========================================================= */
+            function celebrateYes() {
+                isCelebrating = true;
+                if (noBtn) noBtn.style.display = 'none';
+                if (proposalCard) proposalCard.classList.add('hidden');
+                if (celebrationCard) celebrationCard.classList.remove('hidden');
+
+                launchFireworksBurst(7);
+                playSoftChime();
+                tryStartMusicSafely();
+            }
+
+            if (yesBtn) {
+                yesBtn.addEventListener('click', celebrateYes);
+            }
+            if (moreFireworksBtn) {
+                moreFireworksBtn.addEventListener('click', () => {
+                    launchFireworksBurst(6);
+                    playSoftChime();
+                });
+            }
+
+            /* =========================================================
+               4. BUILT-IN WEB AUDIO API ROMANTIC TUNE (FULLY SAFE)
+            ========================================================= */
+            const audioToggle = document.getElementById('audioToggle');
+            const audioIcon = document.getElementById('audioIcon');
+
+            let audioCtx = null;
+            let masterGain = null;
+            let isMusicPlaying = false;
+            let melodyTimer = null;
+            let noteIndex = 0;
+
+            // Soft C - Am - F - G romantic arpeggio progression (Hz)
+            const romanticMelody = [
+                // C Major
+                261.63, 329.63, 392.00, 523.25, 392.00, 329.63,
+                // A Minor
+                220.00, 261.63, 329.63, 440.00, 329.63, 261.63,
+                // F Major
+                174.61, 220.00, 261.63, 349.23, 261.63, 220.00,
+                // G Major
+                196.00, 246.94, 293.66, 392.00, 293.66, 246.94
+            ];
+
+            const sparkleNotes = {
+                0: 659.25,
+                6: 523.25,
+                12: 523.25,
+                18: 587.33
+            };
+
+            function ensureAudioContext() {
+                try {
+                    if (!audioCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (!AC) return false;
+                        audioCtx = new AC();
+                        masterGain = audioCtx.createGain();
+                        masterGain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                        masterGain.connect(audioCtx.destination);
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+                    return true;
+                } catch (err) {
+                    return false;
+                }
+            }
+
+            function playPianoNote(freq, duration = 2.2, volume = 0.22) {
+                try {
+                    if (!audioCtx || !masterGain || audioCtx.state !== 'running') return;
+                    const now = audioCtx.currentTime;
+
+                    const osc = audioCtx.createOscillator();
+                    const overtone = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+                    const overtoneGain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    overtone.type = 'triangle';
+                    overtone.frequency.setValueAtTime(freq * 2, now);
+                    overtoneGain.gain.setValueAtTime(0.05, now);
+
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.exponentialRampToValueAtTime(volume, now + 0.05);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc.connect(noteGain);
+                    overtone.connect(overtoneGain);
+                    overtoneGain.connect(noteGain);
+                    noteGain.connect(masterGain);
+
+                    osc.start(now);
+                    overtone.start(now);
+                    osc.stop(now + duration + 0.05);
+                    overtone.stop(now + duration + 0.05);
+                } catch (err) {
+                    // Ignore audio errors so UI always stays responsive
+                }
+            }
+
+            function playSoftChime() {
+                try {
+                    if (!isMusicPlaying) return;
+                    const notes = [523.25, 659.25, 783.99, 987.77];
+                    playPianoNote(notes[Math.floor(Math.random() * notes.length)], 1.4, 0.14);
+                } catch (err) {
+                    // Safe ignore
+                }
+            }
+
+            function tryStartMusicSafely() {
+                try {
+                    if (!ensureAudioContext()) return;
+                    if (isMusicPlaying) return;
+
+                    isMusicPlaying = true;
+                    if (audioIcon) audioIcon.textContent = '🎵';
+                    if (audioToggle) audioToggle.classList.add('playing');
+
+                    const step = () => {
+                        if (!isMusicPlaying) return;
+                        try {
+                            const freq = romanticMelody[noteIndex % romanticMelody.length];
+                            playPianoNote(freq, 2.3, 0.22);
+
+                            const sparkle = sparkleNotes[noteIndex % romanticMelody.length];
+                            if (sparkle) {
+                                setTimeout(() => {
+                                    if (isMusicPlaying) playPianoNote(sparkle, 2.6, 0.12);
+                                }, 180);
+                            }
+                            noteIndex = (noteIndex + 1) % romanticMelody.length;
+                        } catch (err) {
+                            // Keep loop safe
+                        }
+                        melodyTimer = setTimeout(step, 520);
+                    };
+
+                    step();
+                } catch (err) {
+                    isMusicPlaying = false;
+                }
+            }
+
+            function stopMusicSafely() {
+                isMusicPlaying = false;
+                if (melodyTimer) {
+                    clearTimeout(melodyTimer);
+                    melodyTimer = null;
+                }
+                if (audioIcon) audioIcon.textContent = '🔇';
+                if (audioToggle) audioToggle.classList.remove('playing');
+            }
+
+            if (audioToggle) {
+                audioToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (isMusicPlaying) {
+                        stopMusicSafely();
+                    } else {
+                        tryStartMusicSafely();
+                    }
+                });
+            }
+
+            // Attempt autoplay immediately & unlock cleanly on first tap/click
+            tryStartMusicSafely();
+            window.addEventListener('touchstart', () => tryStartMusicSafely(), { once: true, passive: true });
+            window.addEventListener('click', () => tryStartMusicSafely(), { once: true });
+
+            /* =========================================================
+               5. CANVAS: STARS, FALLING ROSE PETALS, HEARTS & FIREWORKS
+            ========================================================= */
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let stars = [];
+            let petals = [];
+            let hearts = [];
+            let particles = [];
+            let celebTick = 0;
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function initScene() {
+                resizeCanvas();
+                stars = Array.from({ length: 85 }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.6 + 0.4,
+                    alpha: Math.random(),
+                    dir: Math.random() * 0.02 + 0.005
+                }));
+
+                petals = Array.from({ length: 24 }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 7 + 5,
+                    speedY: Math.random() * 0.9 + 0.45,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: Math.random() * 0.03 - 0.015,
+                    color: `rgba(${230 + Math.random() * 25}, ${95 + Math.random() * 65}, ${135 + Math.random() * 55}, ${Math.random() * 0.45 + 0.35})`
+                }));
+
+                hearts = Array.from({ length: 16 }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 10 + 7,
+                    speedY: Math.random() * 0.65 + 0.28,
+                    alpha: Math.random() * 0.38 + 0.18
+                }));
+            }
+
+            function drawHeart(x, y, size, color, alpha) {
+                if (!ctx) return;
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const top = size * 0.3;
+                ctx.moveTo(0, top);
+                ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, top);
+                ctx.bezierCurveTo(-size / 2, (size + top) / 2, 0, (size + top) / 1.35, 0, size);
+                ctx.bezierCurveTo(0, (size + top) / 1.35, size / 2, (size + top) / 2, size / 2, top);
+                ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, top);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function createFirework(x, y) {
+                const colors = ['#ff4d7d', '#ffb3c6', '#ffd6a5', '#ff85a1', '#ffffff', '#fb6f92'];
+                for (let i = 0; i < 36; i++) {
+                    const angle = (Math.PI * 2 * i) / 36 + Math.random() * 0.18;
+                    const speed = Math.random() * 4.6 + 1.6;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: Math.random() * 0.016 + 0.01,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        size: Math.random() * 4 + 2.2,
+                        isHeart: Math.random() > 0.4
+                    });
+                }
+            }
+
+            function launchFireworksBurst(count) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            Math.random() * width * 0.78 + width * 0.11,
+                            Math.random() * height * 0.5 + height * 0.12
+                        );
+                    }, i * 260);
+                }
+            }
+
+            function animate() {
+                if (ctx) {
+                    ctx.clearRect(0, 0, width, height);
+
+                    // Twinkling Stars
+                    for (const s of stars) {
+                        s.alpha += s.dir;
+                        if (s.alpha >= 1 || s.alpha <= 0.15) s.dir = -s.dir;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 240, 245, ${s.alpha})`;
+                        ctx.fill();
+                    }
+
+                    // Floating Hearts
+                    for (const h of hearts) {
+                        h.y -= h.speedY;
+                        if (h.y < -25) {
+                            h.y = height + 25;
+                            h.x = Math.random() * width;
+                        }
+                        drawHeart(h.x, h.y, h.size, '#ff4d7d', h.alpha);
+                    }
+
+                    // Falling Glowing Rose Petals
+                    for (const p of petals) {
+                        p.y += p.speedY;
+                        p.x += p.speedX + Math.sin(p.angle) * 0.35;
+                        p.angle += p.spin;
+                        if (p.y > height + 20) {
+                            p.y = -20;
+                            p.x = Math.random() * width;
+                        }
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.angle);
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    // Continuous Celebration Fireworks
+                    if (isCelebrating) {
+                        celebTick++;
+                        if (celebTick % 70 === 0) {
+                            createFirework(
+                                Math.random() * width * 0.8 + width * 0.1,
+                                Math.random() * height * 0.5 + height * 0.1
+                            );
+                        }
+                    }
+
+                    // Fireworks & Heart Confetti Particles
+                    for (let i = particles.length - 1; i >= 0; i--) {
+                        const pt = particles[i];
+                        pt.x += pt.vx;
+                        pt.y += pt.vy;
+                        pt.vy += 0.055;
+                        pt.alpha -= pt.decay;
+                        if (pt.alpha <= 0) {
+                            particles.splice(i, 1);
+                            continue;
+                        }
+                        if (pt.isHeart) {
+                            drawHeart(pt.x, pt.y, pt.size * 2.1, pt.color, pt.alpha);
+                        } else {
+                            ctx.save();
+                            ctx.globalAlpha = pt.alpha;
+                            ctx.fillStyle = pt.color;
+                            ctx.beginPath();
+                            ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            initScene();
+            animate();
+        });
+    </script>
+</body>
+</html>
